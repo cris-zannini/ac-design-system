@@ -26,13 +26,18 @@ This design system captures the brand voice, visual foundations, and component v
 .
 ├── README.md                  ← you are here
 ├── SKILL.md                   ← skill manifest (Agent Skills compatible)
-├── colors_and_type.css        ← tokens (:root) + components (@layer components)
+├── tokens/*.json              ← token source (W3C DTCG) — the app is generated from here
+├── build/css/tokens.css       ← generated :root (checked against colors_and_type.css)
+├── build/app/tokens.ts        ← generated tokens for the React Native app
+├── colors_and_type.css        ← tokens (:root, still hand-kept for the site) + components (@layer components)
 ├── fonts.css                  ← Nunito @font-face (optional — skip if fonts load elsewhere)
 ├── tailwind.css               ← Tailwind v4 bridge: imports the tokens and maps them in @theme
 ├── MIGRATION.md               ← site → DS mapping (pt-BR)
 ├── assets/                    ← logos, brand PDF
 ├── fonts/                     ← Nunito, 8 weights (200–900) + italics
 ├── preview/                   ← cards rendered in the Design System tab
+├── scripts/build-tokens.mjs   ← Style Dictionary: tokens/*.json → build/
+├── scripts/check_tokens.py    ← fails if tokens/*.json and colors_and_type.css disagree
 ├── scripts/check_contrast.py  ← WCAG check of every declared bg/text pair
 ├── tests/tailwind/            ← proves tailwind.css builds and leaves Tailwind defaults alone
 └── ui_kits/
@@ -41,6 +46,24 @@ This design system captures the brand voice, visual foundations, and component v
         ├── carousel.css/.js   ← dependency-free scroll-snap carousel
         └── index.html + *.jsx ← full-page visual recreation (reference only; needs a local server)
 ```
+
+---
+
+## Tokens: one source, two outputs
+
+`tokens/*.json` (W3C DTCG format) is the source of truth for colors, type, space, radii, strokes, shadows and motion. Style Dictionary turns it into:
+
+- `build/app/tokens.ts` — for the React Native app (numbers in pt, shadows as `boxShadow` strings, easings as bezier arrays, plus the Volume gradient ramps per level as `color.levelNTop` / `color.levelNBottom`). The app copies this file; never edit it by hand.
+- `build/css/tokens.css` — the same tokens as `--ac-*` custom properties.
+
+`colors_and_type.css` is still edited by hand (the site migration in `MIGRATION.md` is pending), so `check_tokens.py` compares both resolved `:root` blocks and fails on any difference.
+
+```bash
+npm install
+npm run check   # build tokens + JSON ↔ CSS check + contrast check
+```
+
+When you change a token: edit `tokens/*.json` **and** `colors_and_type.css`, then run `npm run check`.
 
 ---
 

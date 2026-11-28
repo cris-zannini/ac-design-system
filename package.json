@@ -1,0 +1,15 @@
+{
+  "name": "ac-design-system",
+  "private": true,
+  "type": "module",
+  "description": "Design system Aprenda em Casa: tokens (fonte em tokens/*.json) e componentes.",
+  "scripts": {
+    "build:tokens": "node scripts/build-tokens.mjs",
+    "check:tokens": "python3 scripts/check_tokens.py",
+    "check:contrast": "python3 scripts/check_contrast.py",
+    "check": "npm run build:tokens && npm run check:tokens && npm run check:contrast"
+  },
+  "devDependencies": {
+    "style-dictionary": "4.4.0"
+  }
+}

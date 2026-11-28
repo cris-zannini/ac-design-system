@@ -1,0 +1,28 @@
+{
+  "shadow": {
+    "sm": {
+      "$type": "shadow",
+      "$value": "0 1px 2px rgba(0, 76, 117, 0.10), 0 2px 6px -2px rgba(0, 76, 117, 0.12)"
+    },
+    "card": {
+      "$type": "shadow",
+      "$value": "0 1px 2px rgba(0, 76, 117, 0.08), 0 6px 16px -6px rgba(0, 76, 117, 0.22), 0 14px 32px -12px rgba(0, 118, 182, 0.20)"
+    },
+    "pop": {
+      "$type": "shadow",
+      "$value": "0 2px 4px rgba(0, 76, 117, 0.08), 0 12px 24px -8px rgba(0, 76, 117, 0.24), 0 24px 48px -16px rgba(0, 118, 182, 0.26)"
+    },
+    "sticker": {
+      "$type": "shadow",
+      "$value": "0 0 0 3px {color.white}, {shadow.card}"
+    },
+    "button": {
+      "$type": "shadow",
+      "$value": "inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -2px 0 rgba(0, 0, 0, 0.06), 0 2px 3px -1px rgba(0, 76, 117, 0.45), 0 8px 18px -6px rgba(0, 76, 117, 0.45)"
+    }
+  },
+  "gloss": {
+    "$type": "shadow",
+    "$value": "inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -2px 0 rgba(0, 0, 0, 0.06)"
+  }
+}
