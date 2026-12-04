@@ -249,6 +249,7 @@ Since v1.2 every component uses the **Volume** style, on the site and in the app
 
 ### Transparency & blur
 - Shadows are soft and blurred (Volume style), but **content stays crisp**: no blurred images or text, no glassmorphism panels. `backdrop-filter` only on small overlay controls (e.g. carousel arrows).
+- **Exception — app sticky header (approved 2026-12-02):** a fixed header over scrolling content may use a dark translucent ground (`rgba(0, 38, 64, .38)` on the brand blue) with a backdrop blur (~14px), so content passing under it blurs out. The header's own content (avatar, name, buttons) stays crisp. In React Native this is `expo-blur`. Not for cards, panels or full screens.
 - Transparency is fine on the green splash motif (60–80% on white) and for soft-overlay color accents — never on text.
 
 ---
